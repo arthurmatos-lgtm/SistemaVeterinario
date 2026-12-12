@@ -1,4 +1,4 @@
-package main.java.br.ulbra.veterinario.dominio;
+package br.ulbra.veterinario.dominio;
 
 import java.time.LocalDateTime;
 
