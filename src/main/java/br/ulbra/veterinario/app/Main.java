@@ -1,9 +1,9 @@
-package main.java.br.ulbra.veterinario.app;
+package br.ulbra.veterinario.app;
 
 import java.nio.file.Path;
-import main.java.br.ulbra.veterinario.dominio.ClinicaVeterinaria;
-import main.java.br.ulbra.veterinario.repositorio.ArquivoAtendimentoRepositorio;
-import main.java.br.ulbra.veterinario.servico.AtendimentoService;
+import br.ulbra.veterinario.dominio.ClinicaVeterinaria;
+import br.ulbra.veterinario.repositorio.ArquivoAtendimentoRepositorio;
+import br.ulbra.veterinario.servico.AtendimentoService;
 
 public class Main {
     public static void main(String[] args) {
