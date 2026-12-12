@@ -1,4 +1,4 @@
-package main.java.br.ulbra.veterinario.repositorio;
+package br.ulbra.veterinario.repositorio;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -10,7 +10,7 @@ import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
-import main.java.br.ulbra.veterinario.dominio.RegistroAtendimento;
+import br.ulbra.veterinario.dominio.RegistroAtendimento;
 
 public class ArquivoAtendimentoRepositorio implements AtendimentoRepositorio {
     private static final String SEPARADOR = ";";
