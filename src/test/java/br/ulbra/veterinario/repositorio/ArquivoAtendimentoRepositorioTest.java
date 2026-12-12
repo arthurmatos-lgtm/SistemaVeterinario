@@ -1,13 +1,11 @@
-package test.java.br.ulbra.veterinario.repositorio;
+package br.ulbra.veterinario.repositorio;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import br.ulbra.veterinario.dominio.RegistroAtendimento;
 import java.nio.file.Path;
 import java.time.LocalDateTime;
-import main.java.br.ulbra.veterinario.dominio.RegistroAtendimento;
-import main.java.br.ulbra.veterinario.repositorio.ArquivoAtendimentoRepositorio;
-import main.java.br.ulbra.veterinario.repositorio.AtendimentoRepositorio;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
