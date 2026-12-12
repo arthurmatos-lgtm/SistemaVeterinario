@@ -1,20 +1,11 @@
-package test.java.br.ulbra.veterinario.dominio;
+package br.ulbra.veterinario.dominio;
+
+import java.time.LocalDateTime;
+import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-
-import java.time.LocalDateTime;
-import java.util.stream.Stream;
-import main.java.br.ulbra.veterinario.dominio.Animal;
-import main.java.br.ulbra.veterinario.dominio.Cachorro;
-import main.java.br.ulbra.veterinario.dominio.ClinicaVeterinaria;
-import main.java.br.ulbra.veterinario.dominio.ConsultorioIndisponivelException;
-import main.java.br.ulbra.veterinario.dominio.DadosAnimalInvalidosException;
-import main.java.br.ulbra.veterinario.dominio.FichaAtendimento;
-import main.java.br.ulbra.veterinario.dominio.Gato;
-import main.java.br.ulbra.veterinario.dominio.HorarioAtendimentoInvalidoException;
-import main.java.br.ulbra.veterinario.dominio.RegistroAtendimento;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
@@ -101,7 +92,7 @@ public class EntregaFinalSuiteTest {
         assertEquals(valorEsperado, registro.valorCobrado(), 0.001);
     }
 
-    private static Stream<Arguments> fornecerAnimaisEValoresEsperados() {
+    public static Stream<Arguments> fornecerAnimaisEValoresEsperados() {
         return Stream.of(
                 Arguments.of(new Cachorro("Rex"), 100.00),
                 Arguments.of(new Gato("Mingau"), 80.00)
