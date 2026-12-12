@@ -1,14 +1,14 @@
-package main.java.br.ulbra.veterinario.app;
+package br.ulbra.veterinario.app;
 
+import br.ulbra.veterinario.dominio.Animal;
+import br.ulbra.veterinario.dominio.Cachorro;
+import br.ulbra.veterinario.dominio.FichaAtendimento;
+import br.ulbra.veterinario.dominio.Gato;
+import br.ulbra.veterinario.dominio.RegistroAtendimento;
+import br.ulbra.veterinario.dominio.VeterinariaException;
+import br.ulbra.veterinario.repositorio.RepositorioException;
+import br.ulbra.veterinario.servico.AtendimentoService;
 import java.time.LocalDateTime;
-import main.java.br.ulbra.veterinario.dominio.Animal;
-import main.java.br.ulbra.veterinario.dominio.Cachorro;
-import main.java.br.ulbra.veterinario.dominio.FichaAtendimento;
-import main.java.br.ulbra.veterinario.dominio.Gato;
-import main.java.br.ulbra.veterinario.dominio.RegistroAtendimento;
-import main.java.br.ulbra.veterinario.dominio.VeterinariaException;
-import main.java.br.ulbra.veterinario.repositorio.RepositorioException;
-import main.java.br.ulbra.veterinario.servico.AtendimentoService;
 
 public class ConsoleClinica {
     private final AtendimentoService service;
