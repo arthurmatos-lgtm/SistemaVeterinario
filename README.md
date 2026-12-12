@@ -28,12 +28,7 @@ Pré-requisitos:
 
 Depois de publicar a atualização no GitHub, execute no PowerShell ou Bash:
 
-```bash
-git clone <URL_DO_SEU_REPOSITORIO>
-cd <PASTA_DO_SEU_REPOSITORIO>
-mvn test
-mvn compile
-java -cp target/classes main.java.br.ulbra.veterinario.app.Main
+```
 
 ```
 
@@ -43,42 +38,25 @@ java -cp target/classes main.java.br.ulbra.veterinario.app.Main
 
 As fontes estão em `src/main/java/br/ulbra/veterinario`; os testes seguem a mesma organização em `src/test/java`.
 
-| Pacote | Responsabilidade |
-| --- | --- |
-| `app` | `Main` monta as dependências; `ConsoleClinica` executa o fluxo, chama o serviço e apresenta resultados e erros. |
-| `servico` | `AtendimentoService` coordena as operações do domínio com a gravação dos registros. |
-| `dominio` | `Animal`, `Cachorro`, `Gato`, `Consultorio`, `FichaAtendimento`, `ClinicaVeterinaria`, `RegistroAtendimento` e as exceções de negócio. |
-| `cobranca` | `PoliticaDeCobranca`, `CobrancaCachorro` e `CobrancaGato`. |
-| `repositorio` | `AtendimentoRepositorio`, implementações em memória e arquivo e `RepositorioException`. |
+```
+src/
+├── main/java/br/ulbra/veterinario/
+│   ├── app/          # Camada de apresentação e ponto de entrada (Main, ConsoleClinica)
+│   ├── cobranca/     # Contrato e regras de precificação (PoliticaDeCobranca, CobrancaCachorro, CobrancaGato)
+│   ├── dominio/      # Entidades, regras de negócio e exceções de domínio (Animal, Cachorro, Gato, ClinicaVeterinaria, FichaAtendimento, RegistroAtendimento, VeterinariaException)
+│   ├── repositorio/  # Contrato de persistência, implementações e exceção técnica (AtendimentoRepositorio, MemoriaAtendimentoRepositorio, ArquivoAtendimentoRepositorio, RepositorioException)
+│   └── servico/      # Orquestração entre domínio e persistência (AtendimentoService)
+└── test/java/br/ulbra/veterinario/
+    ├── dominio/      # Testes unitários das regras de negócio e exceções
+    ├── repositorio/  # Testes isolados de persistência em memória e CSV (@TempDir)
+    └── servico/      # Testes de integração da camada de serviço
+```
 
 As dependências são `app → servico → dominio`, `servico → repositorio → dominio` e `dominio → cobranca`. A apresentação também importa tipos para compor os objetos, mostrar registros e tratar erros. O domínio não importa `repositorio`.
 
 `Consultorio` e `ClinicaVeterinaria` permanecem no mesmo pacote para usar o construtor e os métodos de alteração com acesso de pacote. A coleção de consultórios é não modificável para quem a consulta.
 
 O polimorfismo tem três pontos comentados no código: decisão em `Animal.criarPoliticaDeCobranca`, armazenamento da referência à interface na `FichaAtendimento` e execução em `FichaAtendimento.finalizar`. `ArquivoAtendimentoRepositorio` concentra as constantes `SEPARADOR`, `TOTAL_COLUNAS` e `FORMATO_LINHA`.
-
-## Erros e tratamento
-
-| Situação | Exceção | Camada que lança | Camada que trata | Mensagem ao usuário |
-| --- | --- | --- | --- | --- |
-| Contrato comum das violações de negócio | `VeterinariaException` | Domínio, por meio das subclasses; a base não é lançada diretamente | Apresentação (`ConsoleClinica`) | `-> Erro de negócio tratado: <mensagem da subclasse>` |
-| Nome do animal nulo ou em branco | `DadosAnimalInvalidosException` | Domínio (`Animal`) | Apresentação | `Nome do animal inválido: não pode ser vazio. Informe um nome válido para o cadastro.` |
-| Nenhuma vaga de consultório livre | `ConsultorioIndisponivelException` | Domínio (`ClinicaVeterinaria`) | Apresentação | `Todos os consultórios estão ocupados no momento. Finalize um atendimento antes de iniciar outro.` |
-| Saída anterior à entrada | `HorarioAtendimentoInvalidoException` | Domínio (`ClinicaVeterinaria`) | Apresentação | `Horário de saída inválido: não pode ser anterior à entrada. Informe um horário igual ou posterior à entrada.` |
-| Falha de leitura, gravação ou linha inválida no CSV | `RepositorioException` | Repositório (`ArquivoAtendimentoRepositorio`) | Apresentação | `Falha técnica ao gravar/ler arquivo de atendimentos...` |
-
-As exceções de negócio são não verificadas e herdam de `VeterinariaException`. O erro técnico `RepositorioException` tem hierarquia separada e preserva a causa quando ela existe. O `try/catch` fica na camada de apresentação (`ConsoleClinica`), garantindo que erros previstos mostrem uma mensagem e o fluxo continue disponível.
-
-## Decisões de projeto
-
-| Contexto | Decisão | Consequência |
-| --- | --- | --- |
-| Cobranças variam conforme o tipo | Interface `PoliticaDeCobranca`; a ficha recebe a política no construtor | A ficha executa a cobrança sem selecionar o tipo novamente |
-| Ocupação precisa permanecer sob controle | Composição de `Consultorio` em `ClinicaVeterinaria`, acesso de pacote e lista não modificável | A consulta não permite remover ou substituir consultórios |
-| Persistência não é regra de domínio | O serviço usa `AtendimentoRepositorio`; o `record` fica no domínio | Memória e CSV usam o mesmo contrato; domínio não importa `repositorio` |
-| Erros de negócio e técnicos precisam de mensagens diferentes | Exceções não verificadas, base comum de negócio e exceção técnica separada | A apresentação trata os erros previstos e continua recebendo operações |
-| Falhas não devem deixar uma saída pela metade | Validar horário de saída antes de finalizar a ficha e liberar o consultório | Uma falha de validação permite nova tentativa com o consultório ainda ocupado |
-| Constantes de CSV repetidas podem divergir | Constantes `SEPARADOR`, `TOTAL_COLUNAS` e `FORMATO_LINHA` | Os literais têm uma definição; leitura e escrita compartilham o mesmo layout |
 
 Os mesmos registros estão detalhados em `docs/melhorias.md`, no formato Contexto → Decisão → Consequência.
 
@@ -90,13 +68,6 @@ Os mesmos registros estão detalhados em `docs/melhorias.md`, no formato Context
 | `v12` | 12 — Pacotes e repositório | Pacotes por responsabilidade, `record` e persistência por memória ou CSV com `@TempDir`. |
 | `v13` | 13 — Exceções e camadas | Exceções próprias, serviço, apresentação e raiz de composição. O `record` vai para o domínio e o serviço usa o repositório. |
 | `v14` | 14 — Testes, refatoração e documentação | Cobrança parametrizada e casos-limite, polimorfismo na escolha da cobrança e constantes CSV. Documentação e diagramas atualizados. |
-
-Com o trabalho local salvo, navegue pelas aulas:
-
-```bash
-git checkout v12
-mvn clean test
-git checkout main
 
 ```
 
