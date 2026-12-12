@@ -1,12 +1,13 @@
 package br.ulbra.veterinario.repositorio;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-
-import br.ulbra.veterinario.dominio.RegistroAtendimento;
 import java.time.LocalDateTime;
 import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import org.junit.jupiter.api.Test;
+
+import br.ulbra.veterinario.dominio.RegistroAtendimento;
 
 public class MemoriaAtendimentoRepositorioTest {
 
@@ -27,7 +28,10 @@ public class MemoriaAtendimentoRepositorioTest {
     public void listaRetornadaNaoDevePermitirAlterarORepositorio() {
         AtendimentoRepositorio repositorio = new MemoriaAtendimentoRepositorio();
 
-        assertThrows(UnsupportedOperationException.class, () -> repositorio.listarTodos().clear());
+        UnsupportedOperationException exception = assertThrows(
+                UnsupportedOperationException.class,
+                () -> repositorio.listarTodos().clear());
+        assertEquals(UnsupportedOperationException.class, exception.getClass());
         assertEquals(0, repositorio.listarTodos().size());
     }
 }
