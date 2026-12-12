@@ -1,20 +1,19 @@
-package test.java.br.ulbra.veterinario.servico;
+package br.ulbra.veterinario.servico;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import br.ulbra.veterinario.dominio.Cachorro;
+import br.ulbra.veterinario.dominio.ClinicaVeterinaria;
+import br.ulbra.veterinario.dominio.FichaAtendimento;
+import br.ulbra.veterinario.dominio.RegistroAtendimento;
+import br.ulbra.veterinario.repositorio.ArquivoAtendimentoRepositorio;
+import br.ulbra.veterinario.repositorio.MemoriaAtendimentoRepositorio;
+import br.ulbra.veterinario.repositorio.RepositorioException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.LocalDateTime;
-import main.java.br.ulbra.veterinario.dominio.Cachorro;
-import main.java.br.ulbra.veterinario.dominio.ClinicaVeterinaria;
-import main.java.br.ulbra.veterinario.dominio.FichaAtendimento;
-import main.java.br.ulbra.veterinario.dominio.RegistroAtendimento;
-import main.java.br.ulbra.veterinario.repositorio.ArquivoAtendimentoRepositorio;
-import main.java.br.ulbra.veterinario.repositorio.MemoriaAtendimentoRepositorio;
-import main.java.br.ulbra.veterinario.repositorio.RepositorioException;
-import main.java.br.ulbra.veterinario.servico.AtendimentoService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
