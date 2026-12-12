@@ -1,17 +1,10 @@
-package test.java.br.ulbra.veterinario.dominio;
+package br.ulbra.veterinario.dominio;
+
+import java.time.LocalDateTime;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-
-import java.time.LocalDateTime;
-import main.java.br.ulbra.veterinario.dominio.Cachorro;
-import main.java.br.ulbra.veterinario.dominio.ClinicaVeterinaria;
-import main.java.br.ulbra.veterinario.dominio.FichaAtendimento;
-import main.java.br.ulbra.veterinario.dominio.Gato;
-import main.java.br.ulbra.veterinario.dominio.HorarioAtendimentoInvalidoException;
-import main.java.br.ulbra.veterinario.dominio.RegistroAtendimento;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 public class ClinicaVeterinariaTest {
@@ -20,10 +13,6 @@ public class ClinicaVeterinariaTest {
 
     private ClinicaVeterinaria clinica;
 
-    @BeforeEach
-    void preparar() {
-        clinica = new ClinicaVeterinaria(2);
-    }
 
     @Test
     public void saidaDeveLiberarConsultorioECobrarPeloTipoDoAnimal() {
@@ -50,14 +39,18 @@ public class ClinicaVeterinariaTest {
     public void naoDevePermitirSaidaAnteriorAEntrada() {
         FichaAtendimento ficha = clinica.iniciarAtendimento(new Cachorro("Thor"), ENTRADA);
 
-        assertThrows(HorarioAtendimentoInvalidoException.class,
+        HorarioAtendimentoInvalidoException excecao = assertThrows(HorarioAtendimentoInvalidoException.class,
                 () -> clinica.finalizarAtendimento(ficha, ENTRADA.minusMinutes(5)));
+
+        assertEquals(HorarioAtendimentoInvalidoException.class, excecao.getClass());
     }
 
     @Test
     public void listaDeConsultoriosNaoPodeSerAlteradaDeFora() {
-        assertThrows(UnsupportedOperationException.class,
+        UnsupportedOperationException excecao = assertThrows(UnsupportedOperationException.class,
                 () -> clinica.getConsultorios().clear());
-        assertTrue(clinica.getConsultorios().size() > 0);
+
+        assertEquals(UnsupportedOperationException.class, excecao.getClass());
+        assertTrue(!clinica.getConsultorios().isEmpty());
     }
 }
