@@ -1,7 +1,7 @@
-package main.java.br.ulbra.veterinario.dominio;
+package br.ulbra.veterinario.dominio;
 
-import main.java.br.ulbra.veterinario.cobranca.CobrancaGato;
-import main.java.br.ulbra.veterinario.cobranca.PoliticaDeCobranca;
+import br.ulbra.veterinario.cobranca.CobrancaGato;
+import br.ulbra.veterinario.cobranca.PoliticaDeCobranca;
 
 public class Gato extends Animal {
     public Gato(String nome) {
