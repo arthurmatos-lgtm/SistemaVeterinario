@@ -1,17 +1,10 @@
-package test.java.br.ulbra.veterinario.dominio;
+package br.ulbra.veterinario.dominio;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.time.LocalDateTime;
-import main.java.br.ulbra.veterinario.dominio.Cachorro;
-import main.java.br.ulbra.veterinario.dominio.ClinicaVeterinaria;
-import main.java.br.ulbra.veterinario.dominio.ConsultorioIndisponivelException;
-import main.java.br.ulbra.veterinario.dominio.DadosAnimalInvalidosException;
-import main.java.br.ulbra.veterinario.dominio.FichaAtendimento;
-import main.java.br.ulbra.veterinario.dominio.Gato;
-import main.java.br.ulbra.veterinario.dominio.HorarioAtendimentoInvalidoException;
 import org.junit.jupiter.api.Test;
 
 public class RobustezExcecoesTest {
