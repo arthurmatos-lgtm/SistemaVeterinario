@@ -1,7 +1,7 @@
-package main.java.br.ulbra.veterinario.dominio;
+package br.ulbra.veterinario.dominio;
 
 import java.time.LocalDateTime;
-import main.java.br.ulbra.veterinario.cobranca.PoliticaDeCobranca;
+import br.ulbra.veterinario.cobranca.PoliticaDeCobranca;
 
 public class FichaAtendimento {
     private final Animal animal;
