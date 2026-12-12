@@ -1,6 +1,6 @@
-package main.java.br.ulbra.veterinario.dominio;
+package br.ulbra.veterinario.dominio;
 
-import main.java.br.ulbra.veterinario.cobranca.PoliticaDeCobranca;
+import br.ulbra.veterinario.cobranca.PoliticaDeCobranca;
 
 public abstract class Animal {
     private final String nome;
