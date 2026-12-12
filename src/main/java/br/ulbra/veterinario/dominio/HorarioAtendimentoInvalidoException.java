@@ -1,4 +1,4 @@
-package main.java.br.ulbra.veterinario.dominio;
+package br.ulbra.veterinario.dominio;
 
 public class HorarioAtendimentoInvalidoException extends VeterinariaException {
     public HorarioAtendimentoInvalidoException(String mensagem) {
