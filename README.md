@@ -26,8 +26,6 @@ Pré-requisitos:
 - Maven 3.9.x, conferido com `mvn -version`.
 - Acesso ao Maven Central na primeira compilação para baixar os plugins e o JUnit Jupiter.
 
-Depois de publicar a atualização no GitHub, execute no PowerShell ou Bash:
-
 ```
 
 ```
